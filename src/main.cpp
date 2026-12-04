@@ -7,9 +7,18 @@ int main()
     double y;
     double z;
 
+    cout << "x y zを入力してください: ";
+
     cin >> x >> y >> z;
 
-    cout << x << " "
-         << y << " "
-         << z << endl;
+    if (y > 5)
+    {
+        cout << "UP" << endl;
+    }
+    else
+    {
+        cout << "NONE" << endl;
+    }
+
+    return 0;
 }
