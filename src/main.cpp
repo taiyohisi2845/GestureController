@@ -2,43 +2,102 @@
 #include <string>
 using namespace std;
 
-string getHeightGesture(int y)
+enum GetMove
 {
-    if (y > 5)
-    {
-        return "UP";
-    }else if(y < -5)
-    {
-        return "DOWN";
-    }else
-    {
-        return "NONE";
-    }
-}
-string getWidthGesture(int x)
+    NONE,
+    UP,
+    DOWN,
+    LEFT,
+    RIGHT,
+    FORWARD,
+    BACK
+};
+
+//X軸の動き
+GetMove getXCoordinate(int x)
 {
     if (x > 5)
     {
-        return "RIGHT";
+        return RIGHT;
     }else if(x < -5)
     {
-        return "LEFT";
+        return LEFT;
     }else
     {
-        return "NONE";
+        return NONE;
     }
 }
+//Y軸の動き
+GetMove getYCoordinate(int y)
+{
+    if (y > 5)
+    {
+        return UP;
+    }else if(y < -5)
+    {
+        return DOWN;
+    }else
+    {
+        return NONE;
+    }
+}
+//Z軸の動き
+GetMove getZCoordinate(int z)
+{
+    if (z > 5)
+    {
+        return FORWARD;
+    }else if(z < -5)
+    {
+        return BACK;
+    }else
+    {
+        return NONE;
+    }
+}
+
+//取得座標
+struct SensorData
+{
+    int x;
+    int y;
+    int z;
+};
+
+string moveToString(GetMove move)
+{
+    switch(move)
+    {
+        case NONE:
+            return "NONE";
+        case UP:
+            return"UP";
+        case DOWN:
+            return "DOWN";
+        case RIGHT:
+            return"RIGHT";
+        case LEFT:
+            return"FORWARD";
+        case BACK:
+            return"BACK";
+    }
+}
+
 int main()
 {
-    string heightGesture;
-    string widthGesture;
-    int x, y, z;
-    cin >> x >> y >> z;
+    GetMove Height;
+    GetMove Width;
+    GetMove Depth;
+    SensorData data;
+    cin >> data.x >> data.y >> data.z;
 
-    heightGesture = getHeightGesture(y);
-    widthGesture = getWidthGesture(x);
+    Height = getYCoordinate(data.y);
+    Width = getXCoordinate(data.x);
+    Depth = getZCoordinate(data.z);
+
     
-    cout << "Height : " << heightGesture << endl;
-    cout << "Width : " << widthGesture << endl;
+    cout << "Height : " << moveToString(Height) << endl;
+    cout << "Width : " << moveToString(Width) << endl;
+    cout << "Depth : " << moveToString(Depth) << endl;
     
 }
