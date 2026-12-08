@@ -77,10 +77,13 @@ string moveToString(GetMove move)
         case RIGHT:
             return"RIGHT";
         case LEFT:
+            return"LEFT";
+        case FORWARD:
             return"FORWARD";
         case BACK:
             return"BACK";
     }
+    return"ERROR";
 }
 
 int main()
